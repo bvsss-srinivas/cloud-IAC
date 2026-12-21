@@ -1,0 +1,11 @@
+fastapi>=0.115.8
+uvicorn[standard]>=0.34.0
+python-multipart>=0.0.20
+pydantic>=2.10.6
+pydantic-settings>=2.7.1
+httpx>=0.28.1
+openai>=1.61.1
+GitPython>=3.1.44
+PyYAML>=6.0.2
+psutil>=6.1.1
+checkov>=3.3.20

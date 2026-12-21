@@ -1,0 +1,6 @@
+import { History, Clock3, Files, ExternalLink } from 'lucide-react'
+
+const seconds=r=>r?.started_at&&r?.finished_at?Math.max(0,(new Date(r.finished_at)-new Date(r.started_at))/1000).toFixed(1):'—'
+export default function RunsScreen({runs,current,setCurrent}){
+  return <div className="screen-shell"><div className="screen-heading"><div><div className="eyebrow">RUN HISTORY</div><h1>Pipeline executions</h1><p>Compare duration, repository size, LLM activity, target and outcome across every run.</p></div></div><div className="runs-table card"><div className="table-head"><span>Repository</span><span>Target</span><span>Files</span><span>LLM calls</span><span>Duration</span><span>Status</span></div>{runs.map(run=><button className={`table-row ${current?.run_id===run.run_id?'selected':''}`} key={run.run_id} onClick={()=>setCurrent(run)}><span><b>{run.repository_name||run.run_id}</b><small>{run.run_id}</small></span><span>{run.deploy_target}</span><span><Files size={14}/>{run.analysis?.file_count??0}</span><span>{run.llm_metrics?.call_count??0}</span><span><Clock3 size={14}/>{seconds(run)}s</span><span><i className={run.status}>{run.status}</i></span></button>)}{!runs.length&&<p className="empty-inline">No runs yet.</p>}</div></div>
+}

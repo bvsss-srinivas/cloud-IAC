@@ -1,0 +1,41 @@
+DEMO_RUN = {
+    "run_id": "demo-production",
+    "demo_data": True,
+    "status": "completed",
+    "stage": "complete",
+    "repository_name": "Ecommerce - Prod Level Application",
+    "deploy_target": "local-k8s",
+    "started_at": "2024-01-15T10:00:00+00:00",
+    "finished_at": "2024-01-15T10:03:42+00:00",
+    "error": None,
+    "llm_mode": "grok:grok-4.7",
+    "artifacts": ["Dockerfile.generated", "compose/docker-compose.generated.yml", "k8s/deployment.yaml", "k8s/service.yaml", "terraform/main.tf"],
+    "analysis": {
+        "file_count": 284, "total_bytes": 2847120, "primary_language": "TypeScript",
+        "languages": {"TypeScript": 136, "JavaScript": 52, "Python": 71, "Java": 25},
+        "frameworks": ["React", "Vite", "FastAPI"], "application_type": "fullstack-application",
+        "databases": ["PostgreSQL", "Redis"], "detected_ports": [8080],
+        "api_integrations": [
+            {"provider": "Stripe", "key_type": "Stripe secret/publishable key", "billing_model": "Per successful transaction", "monthly_estimate": "Volume dependent", "confidence": "high", "evidence_count": 3, "pricing_url": "https://stripe.com/pricing", "note": "Static estimate only; actual cost depends on usage."},
+            {"provider": "SendGrid", "key_type": "SendGrid API key", "billing_model": "Email volume tier", "monthly_estimate": "$0.00–$89.95+", "confidence": "high", "evidence_count": 2, "pricing_url": "https://sendgrid.com/en-us/pricing", "note": "Static estimate only; actual cost depends on usage."},
+        ],
+    },
+    "checks": [
+        {"name": "Container build and repair", "ok": True, "detail": "Container build succeeded on attempt 1", "duration_ms": 42180},
+        {"name": "Trivy config scan", "ok": True, "detail": "0 HIGH or CRITICAL configuration findings", "findings": 0, "duration_ms": 3840},
+        {"name": "Checkov IaC scan", "ok": True, "detail": "Passed checks: 31, Failed checks: 2 (non-blocking)", "findings": 2, "duration_ms": 6260},
+        {"name": "Terraform validate", "ok": True, "detail": "Success! The configuration is valid.", "duration_ms": 2180},
+        {"name": "Kubernetes rollout", "ok": True, "detail": "deployment generated-app successfully rolled out", "duration_ms": 18740},
+    ],
+    "deployment": {"ok": True, "applied": True, "application_reachable": True, "namespace": "llm-cloud-native", "service_name": "generated-app", "service_port": 8080, "detail": "Demo deployment completed successfully."},
+    "metrics": {"benchmark_source": "synthetic-demo", "benchmark_requests": 1000, "http_req_duration_avg_ms": 86.4, "http_req_duration_p95_ms": 142.7, "http_req_failed_rate": 0.002, "http_reqs_per_second": 118.6, "k6_ok": True, "estimated_monthly_cost_usd": 18.42, "estimated_quarterly_cost_usd": 55.26},
+    "llm_metrics": {"call_count": 2, "successful_calls": 2, "failed_calls": 0, "total_latency_ms": 4821.5, "input_tokens": 6842, "output_tokens": 2310, "total_tokens": 9152, "cost_usd": 0.027544, "calls": [
+        {"purpose": "deployment-artifact-generation", "provider": "xAI", "model": "grok-4.7", "ok": True, "latency_ms": 3018.2, "input_tokens": 4210, "output_tokens": 1680, "total_tokens": 5890, "cost_usd": 0.0185, "error": ""},
+        {"purpose": "post-deployment-improvement-analysis", "provider": "xAI", "model": "grok-4.7", "ok": True, "latency_ms": 1803.3, "input_tokens": 2632, "output_tokens": 630, "total_tokens": 3262, "cost_usd": 0.009044, "error": ""},
+    ]},
+    "improvements": [
+        {"title": "Add horizontal pod autoscaling", "category": "Reliability", "priority": "high", "rationale": "The workload has resource limits but no demand-based scaling policy.", "action": "Add an HPA targeting 65% CPU and define a two-pod production minimum."},
+        {"title": "Introduce API response caching", "category": "Performance", "priority": "medium", "rationale": "Redis is detected and can reduce repeated catalog-query latency.", "action": "Cache read-heavy responses with short TTLs and monitor cache hit ratio."},
+        {"title": "Pin third-party dependencies", "category": "Security", "priority": "medium", "rationale": "Unbounded versions reduce build reproducibility.", "action": "Pin runtime dependencies and enable automated update pull requests."},
+    ],
+}
